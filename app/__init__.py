@@ -89,6 +89,7 @@ def create_app():
     # Ensure Flask knows it's behind a proxy (for HTTPS detection)
     # This is important when running behind nginx with SSL termination
     from werkzeug.middleware.proxy_fix import ProxyFix
+    from app.utils.admin_access import CapturePeerAddr
     app.wsgi_app = ProxyFix(
         app.wsgi_app,
         x_for=1,
@@ -97,6 +98,7 @@ def create_app():
         x_port=1,
         x_prefix=1
     )
+    app.wsgi_app = CapturePeerAddr(app.wsgi_app)
     
     # Ensure instance folder exists for config and uploads
     instance_path = Path(app.instance_path)

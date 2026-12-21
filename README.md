@@ -19,6 +19,7 @@ AppManager runs on standard HTTP/HTTPS ports (80/443) and provides:
 
 ### Admin Features
 - **Authentication**: Secure login system (credentials stored in `instance/admin_config.json`, not git-backed)
+- **Local admin access**: `/blackgrid/admin` is reachable from the server itself, from `192.168.2.0/24`, and from this house's current public IP when a local browser opens the DDNS name. Other internet addresses are refused. Public app pages stay open. Logo files under `/blackgrid/admin/uploads/` stay public so the welcome page can show app icons.
 - **App Management**: CRUD operations for managing apps
   - Add new apps with name, port, optional logo, and service name
   - Edit existing app configurations
@@ -105,7 +106,7 @@ App configurations are stored in `instance/apps_config.json` (not git-backed). T
 
 ### Adding Apps
 
-1. Log in to the admin panel at `/admin/login`
+1. From a computer on the home network, log in to the admin panel at `/blackgrid/admin/login` using the server's local address, for example `https://192.168.2.86/blackgrid/admin/login`
 2. Click "Add App" on the dashboard
 3. Fill in:
    - **App Name**: Display name shown on the welcome page

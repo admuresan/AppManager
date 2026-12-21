@@ -17,8 +17,8 @@ if __name__ == '__main__':
     # Set FLASK_ENV=production to disable debug mode
     debug = os.environ.get('FLASK_ENV') != 'production'
     
-    # For local development, use localhost; for production, use 0.0.0.0
-    host = '127.0.0.1' if debug else '0.0.0.0'
+    # Nginx is the public front. Keep AppManager on loopback so admin checks see the real visitor.
+    host = '127.0.0.1'
     
     logging.basicConfig(level=logging.INFO)
     logging.getLogger(__name__).info("Starting AppManager on http://%s:%s", host, port)

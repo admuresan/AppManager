@@ -4,10 +4,25 @@ Admin blueprint and route registration.
 IMPORTANT: Read `instructions/architecture` before making changes.
 """
 
-from flask import Blueprint, jsonify
+from flask import Blueprint, jsonify, render_template, request
 from werkzeug.exceptions import RequestEntityTooLarge
 
+from app.utils.admin_access import admin_request_allowed, is_public_admin_path
+from app.utils.content import t
+
 bp = Blueprint("admin", __name__, url_prefix="/blackgrid/admin")
+
+
+@bp.before_request
+def restrict_admin_to_lan():
+    """Allow admin pages and APIs only from the home network or the server itself."""
+    if is_public_admin_path(request.path):
+        return None
+    if admin_request_allowed():
+        return None
+    if request.path.startswith("/blackgrid/admin/api/") or request.accept_mimetypes.best_match(["application/json", "text/html"]) == "application/json":
+        return jsonify({"success": False, "error": t("admin_denied.api_error")}), 403
+    return render_template("admin/denied.html"), 403
 
 
 @bp.errorhandler(RequestEntityTooLarge)

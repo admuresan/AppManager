@@ -28,6 +28,13 @@
     "login_button": "Login",
     "back_link": "← Back to Welcome"
   },
+  "admin_denied": {
+    "page_title": "Admin unavailable - AppManager",
+    "title": "Admin is available on the local network only",
+    "body": "Open this page from a computer on the home network.",
+    "back_link": "← Back to Welcome",
+    "api_error": "Admin is available on the local network only"
+  },
   "docs": {
     "page_title": "Documentation - AppManager",
     "back": "← Back",

@@ -81,8 +81,16 @@ def index():
             app["logo_url"] = None
 
     manager_app = {"id": "manager", "name": "App Manager", "port": None, "logo": None, "is_manager": True}
+    from app.utils.admin_access import admin_request_allowed
+    admin_available = admin_request_allowed()
 
-    return render_template("welcome.html", apps=apps, manager_app=manager_app, server_address=server_address)
+    return render_template(
+        "welcome.html",
+        apps=apps,
+        manager_app=manager_app,
+        server_address=server_address,
+        admin_available=admin_available,
+    )
 
 
 @bp.route("/media/<path:filename>")

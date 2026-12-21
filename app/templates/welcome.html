@@ -5,9 +5,11 @@
 
 {% block content %}
 <!-- Manager Icon in Top Right -->
+{% if admin_available %}
 <a href="{{ url_for('admin.dashboard') }}" class="manager-icon" title="{{ manager_app.name }}">
     ⚙️
 </a>
+{% endif %}
 
 <div class="welcome-page">
     <div class="welcome-logo-wrap">
@@ -33,11 +35,13 @@
         {% if not apps %}
         <div class="no-apps">
             <p>{{ t('welcome.no_apps_title') }}</p>
+            {% if admin_available %}
             <p>
                 {{ t('welcome.no_apps_cta_prefix') }}
                 <a href="{{ url_for('admin.dashboard') }}">{{ t('welcome.no_apps_cta_link') }}</a>
                 {{ t('welcome.no_apps_cta_suffix') }}
             </p>
+            {% endif %}
         </div>
         {% endif %}
     </div>

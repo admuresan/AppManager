@@ -1,0 +1,16 @@
+{# IMPORTANT: Read `instructions/architecture` before making changes. #}
+{% extends "base.html" %}
+
+{% block title %}{{ t('admin_denied.page_title') }}{% endblock %}
+
+{% block content %}
+<div class="login-page">
+    <div class="login-card">
+        <h1>{{ t('admin_denied.title') }}</h1>
+        <p>{{ t('admin_denied.body') }}</p>
+        <div class="login-footer">
+            <a href="{{ url_for('welcome.index') }}">{{ t('admin_denied.back_link') }}</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
